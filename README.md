@@ -36,8 +36,8 @@ A clean, responsive single-page Student Management System built with React, Vite
 ### Installation
 
 ```bash
-git clone <repository-url>
-cd student-management-system
+git clone https://github.com/DinithaFdo/lassana-project.git
+cd lassana-project
 pnpm install
 pnpm dev
 ```
@@ -178,4 +178,4 @@ Interactive browser UI flows (live DummyJSON network calls, modal focus/Escape b
 
 ## Live Demo
 
-Not deployed yet — add the Vercel deployment URL here once published.
+https://lassana-project.vercel.app/

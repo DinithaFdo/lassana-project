@@ -7,6 +7,33 @@ import {
 } from '../../../services/studentService'
 
 /**
+ * Shared fetch runner used by both initial mount and manual retry so abort and
+ * error handling are not duplicated.
+ */
+async function performStudentsFetch(signal, { onSuccess, onError, onFinally }) {
+  try {
+    const { students: loadedStudents } = await getStudents(signal)
+    if (signal.aborted) {
+      return
+    }
+    onSuccess(loadedStudents)
+  } catch (err) {
+    if (err?.name === 'AbortError' || signal.aborted) {
+      return
+    }
+    const message =
+      err instanceof Error && err.message
+        ? err.message
+        : 'Unable to load students. Please try again.'
+    onError(message)
+  } finally {
+    if (!signal.aborted) {
+      onFinally()
+    }
+  }
+}
+
+/**
  * Manages the student collection, initial loading, and simulated DummyJSON mutations.
  * Keeps local state synchronized after successful API responses without refetching.
  */
@@ -27,29 +54,20 @@ export function useStudents({ onInitialLoadSuccess, onInitialLoadError } = {}) {
     onLoadErrorRef.current = onInitialLoadError
   }, [onInitialLoadSuccess, onInitialLoadError])
 
-  const executeFetch = useCallback(async (controller) => {
-    try {
-      const { students: loadedStudents } = await getStudents(controller.signal)
-      if (controller.signal.aborted) {
-        return
-      }
-      setStudents(loadedStudents)
-      onLoadSuccessRef.current?.()
-    } catch (err) {
-      if (err?.name === 'AbortError' || controller.signal.aborted) {
-        return
-      }
-      const message =
-        err instanceof Error && err.message
-          ? err.message
-          : 'Unable to load students. Please try again.'
-      setError(message)
-      onLoadErrorRef.current?.(message)
-    } finally {
-      if (!controller.signal.aborted) {
+  const startFetch = useCallback((controller) => {
+    return performStudentsFetch(controller.signal, {
+      onSuccess: (loadedStudents) => {
+        setStudents(loadedStudents)
+        onLoadSuccessRef.current?.()
+      },
+      onError: (message) => {
+        setError(message)
+        onLoadErrorRef.current?.(message)
+      },
+      onFinally: () => {
         setIsLoading(false)
-      }
-    }
+      },
+    })
   }, [])
 
   const retryLoad = useCallback(() => {
@@ -58,44 +76,18 @@ export function useStudents({ onInitialLoadSuccess, onInitialLoadError } = {}) {
     abortControllerRef.current = controller
     setIsLoading(true)
     setError(null)
-    return executeFetch(controller)
-  }, [executeFetch])
+    return startFetch(controller)
+  }, [startFetch])
 
   useEffect(() => {
     const controller = new AbortController()
     abortControllerRef.current = controller
-
-    async function fetchInitialStudents() {
-      try {
-        const { students: loadedStudents } = await getStudents(controller.signal)
-        if (controller.signal.aborted) {
-          return
-        }
-        setStudents(loadedStudents)
-        onLoadSuccessRef.current?.()
-      } catch (err) {
-        if (err?.name === 'AbortError' || controller.signal.aborted) {
-          return
-        }
-        const message =
-          err instanceof Error && err.message
-            ? err.message
-            : 'Unable to load students. Please try again.'
-        setError(message)
-        onLoadErrorRef.current?.(message)
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false)
-        }
-      }
-    }
-
-    fetchInitialStudents()
+    startFetch(controller)
 
     return () => {
       controller.abort()
     }
-  }, [])
+  }, [startFetch])
 
   const addStudent = useCallback(async (formValues) => {
     setIsCreating(true)
