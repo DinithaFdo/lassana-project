@@ -1,8 +1,5 @@
 import { useEffect, useState } from 'react'
 
-/**
- * Returns a debounced copy of `value` after `delay` milliseconds of inactivity.
- */
 export function useDebounce(value, delay = 300) {
   const [debouncedValue, setDebouncedValue] = useState(value)
 
@@ -18,3 +15,4 @@ export function useDebounce(value, delay = 300) {
 
   return debouncedValue
 }
+

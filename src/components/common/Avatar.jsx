@@ -1,9 +1,5 @@
 import { useState } from 'react'
 
-/**
- * Displays a 40x40 circular profile image with an initials fallback when
- * the image URL is missing or fails to load.
- */
 export function Avatar({ src, alt, initials }) {
   const [failedSrc, setFailedSrc] = useState(null)
   const trimmedSrc = typeof src === 'string' ? src.trim() : ''
@@ -33,3 +29,4 @@ export function Avatar({ src, alt, initials }) {
     />
   )
 }
+

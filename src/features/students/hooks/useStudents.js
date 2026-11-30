@@ -6,10 +6,6 @@ import {
   updateStudent as updateStudentRequest,
 } from '../../../services/studentService'
 
-/**
- * Shared fetch runner used by both initial mount and manual retry so abort and
- * error handling are not duplicated.
- */
 async function performStudentsFetch(signal, { onSuccess, onError, onFinally }) {
   try {
     const { students: loadedStudents } = await getStudents(signal)
@@ -33,10 +29,6 @@ async function performStudentsFetch(signal, { onSuccess, onError, onFinally }) {
   }
 }
 
-/**
- * Manages the student collection, initial loading, and simulated DummyJSON mutations.
- * Keeps local state synchronized after successful API responses without refetching.
- */
 export function useStudents({ onInitialLoadSuccess, onInitialLoadError } = {}) {
   const [students, setStudents] = useState([])
   const [isLoading, setIsLoading] = useState(true)

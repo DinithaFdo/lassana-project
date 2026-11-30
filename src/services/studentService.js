@@ -1,10 +1,6 @@
 import { STUDENT_SELECT_FIELDS } from '../config/api'
 import { apiRequest } from './apiClient'
 
-/**
- * Normalizes a raw student object from the API into the exact shape used by the app,
- * discarding any unrelated user properties.
- */
 export function normalizeStudent(rawStudent, { isLocal = false, clientId } = {}) {
   return {
     id: rawStudent.id ?? null,
@@ -30,10 +26,6 @@ function buildStudentPayload(studentData) {
   }
 }
 
-/**
- * Fetches the full student collection from DummyJSON with only the required fields.
- * @param {AbortSignal} [signal]
- */
 export async function getStudents(signal) {
   const params = new URLSearchParams({
     limit: '0',
@@ -52,10 +44,6 @@ export async function getStudents(signal) {
   }
 }
 
-/**
- * Sends a simulated creation request to DummyJSON.
- * @param {object} studentData
- */
 export async function createStudent(studentData) {
   const payload = buildStudentPayload(studentData)
   const created = await apiRequest('/users/add', {
@@ -71,11 +59,6 @@ export async function createStudent(studentData) {
   )
 }
 
-/**
- * Sends a simulated update request for an existing DummyJSON student.
- * @param {number|string} id
- * @param {object} studentData
- */
 export async function updateStudent(id, studentData) {
   const payload = buildStudentPayload(studentData)
   const updated = await apiRequest(`/users/${id}`, {
@@ -90,12 +73,9 @@ export async function updateStudent(id, studentData) {
   }
 }
 
-/**
- * Sends a simulated delete request for an existing DummyJSON student.
- * @param {number|string} id
- */
 export async function deleteStudent(id) {
   return apiRequest(`/users/${id}`, {
     method: 'DELETE',
   })
 }
+

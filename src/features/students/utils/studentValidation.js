@@ -26,9 +26,6 @@ export function trimStudentValues(values) {
   }
 }
 
-/**
- * Validates a single student form field and returns an error message or empty string.
- */
 export function validateStudentField(field, value) {
   const trimmed = typeof value === 'string' ? value.trim() : ''
 
@@ -56,9 +53,6 @@ export function validateStudentField(field, value) {
   }
 }
 
-/**
- * Validates all student form fields and returns { isValid, errors, trimmedValues }.
- */
 export function validateStudentForm(values) {
   const trimmedValues = trimStudentValues(values)
   const fields = ['firstName', 'lastName', 'gender', 'email', 'university', 'image']

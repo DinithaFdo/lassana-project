@@ -1,8 +1,5 @@
 import { Button } from './Button'
 
-/**
- * Generates a compact list of page numbers with ellipsis markers for large page counts.
- */
 function buildPageItems(currentPage, totalPages) {
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, index) => index + 1)
@@ -131,3 +128,4 @@ export function Pagination({
     </div>
   )
 }
+

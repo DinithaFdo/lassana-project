@@ -1,8 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
 
-/**
- * Accessible modal wrapper built on the native HTML <dialog> element.
- */
 export function Modal({
   isOpen,
   onClose,
@@ -74,3 +71,4 @@ export function Modal({
     </dialog>
   )
 }
+

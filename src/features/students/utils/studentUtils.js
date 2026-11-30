@@ -1,13 +1,7 @@
-/**
- * Combines firstName and lastName into a display name.
- */
 export function getFullName(student) {
   return `${student?.firstName ?? ''} ${student?.lastName ?? ''}`.trim()
 }
 
-/**
- * Derives up to two uppercase initials for avatar fallbacks.
- */
 export function getInitials(firstName, lastName) {
   const first = typeof firstName === 'string' ? firstName.trim().charAt(0) : ''
   const last = typeof lastName === 'string' ? lastName.trim().charAt(0) : ''
@@ -15,9 +9,6 @@ export function getInitials(firstName, lastName) {
   return initials || '?'
 }
 
-/**
- * Formats gender values with readable capitalization.
- */
 export function formatGender(gender) {
   if (typeof gender !== 'string' || !gender.trim()) {
     return '—'
@@ -26,9 +17,6 @@ export function formatGender(gender) {
   return normalized.charAt(0).toUpperCase() + normalized.slice(1)
 }
 
-/**
- * Extracts a sorted list of unique university names from the current student collection.
- */
 export function getUniqueUniversities(students) {
   const unique = new Set()
   for (const student of students) {
@@ -40,9 +28,6 @@ export function getUniqueUniversities(students) {
   return Array.from(unique).sort((a, b) => a.localeCompare(b))
 }
 
-/**
- * Applies search, gender filter, university filter, and sorting without mutating the source array.
- */
 export function filterAndSortStudents(
   students,
   { searchQuery = '', genderFilter = 'all', universityFilter = 'all', sortOrder = 'default' } = {},
@@ -87,9 +72,6 @@ export function filterAndSortStudents(
   })
 }
 
-/**
- * Slices an array for the requested page and computes safe pagination bounds.
- */
 export function paginateItems(items, currentPage, pageSize) {
   const totalItems = items.length
   const totalPages = totalItems === 0 ? 0 : Math.ceil(totalItems / pageSize)
@@ -106,3 +88,4 @@ export function paginateItems(items, currentPage, pageSize) {
     endIndex,
   }
 }
+

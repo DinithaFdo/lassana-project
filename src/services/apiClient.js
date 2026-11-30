@@ -1,9 +1,5 @@
 import { API_BASE_URL } from '../config/api'
 
-/**
- * Custom error class for API and network failures so callers can distinguish
- * HTTP status errors from network or parsing failures without exposing raw internals.
- */
 export class ApiError extends Error {
   constructor(message, { status = null, data = null } = {}) {
     super(message)
@@ -13,16 +9,6 @@ export class ApiError extends Error {
   }
 }
 
-/**
- * Sends an HTTP request using native fetch and returns parsed JSON data.
- * @param {string} endpoint
- * @param {object} [options]
- * @param {string} [options.method='GET']
- * @param {object} [options.body]
- * @param {Record<string, string>} [options.headers]
- * @param {AbortSignal} [options.signal]
- * @returns {Promise<any>}
- */
 export async function apiRequest(endpoint, options = {}) {
   const { method = 'GET', body, headers = {}, signal } = options
   const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`
@@ -84,3 +70,4 @@ export async function apiRequest(endpoint, options = {}) {
 
   return parsedData
 }
+
