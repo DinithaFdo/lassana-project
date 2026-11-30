@@ -1,4 +1,4 @@
-import { GENDER_OPTIONS } from '../constants'
+import { GENDER_OPTIONS } from '../constants.js'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const ALLOWED_GENDERS = new Set(GENDER_OPTIONS.map((option) => option.value))
