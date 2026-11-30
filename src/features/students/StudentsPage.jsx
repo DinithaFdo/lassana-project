@@ -235,9 +235,7 @@ export function StudentsPage() {
         <p className="mt-1 text-sm text-slate-600">
           Search, filter, add, update, and manage student records.
         </p>
-        <p className="mt-1 text-xs text-slate-500">
-          Demo mode using DummyJSON mock API — changes persist in memory for the current session only.
-        </p>
+        
       </header>
 
       <StudentToolbar
@@ -307,3 +305,4 @@ export function StudentsPage() {
     </main>
   )
 }
+
